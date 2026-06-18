@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO APP</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: rgb(255, 249, 240);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: peachpuff;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0px 6px 10px gray;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            flex-grow: 1;
+            padding: 10px;
+        }
+
+        button {
+
+            padding: 10px;
+            background-color: navy;
+            color: aliceblue;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ol {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-top: 10px;
+        }
+
+        .task-buttons {
+            margin-left: 10px;
+        }
+
+        .delete-btn {
+            background-color: crimson;
+        }
+
+        .edit-btn {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>
+            TO DO APP
+        </h1>
+        <label> 
+            enter text
+        </label>
+
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter task">
+
+            <button onclick="addTask()">
+                Submit
+            </button>
+        </div>
+
+        <ol id="taskList">
+
+            <li>
+                Task A
+
+                <button class="edit-btn task-buttons" onclick="editTask(this)">
+                    Edit
+                </button>
+
+                <button class="delete-btn task-buttons" onclick="deleteTask(this)">
+                    Delete
+                </button>
+            </li>
+
+            <li>
+                Task B
+
+                <button class="edit-btn task-buttons" onclick="editTask(this)">
+                    Edit
+                </button>
+
+                <button class="delete-btn task-buttons" onclick="deleteTask(this)">
+                    Delete
+                </button>
+            </li>
+
+            <li>
+                Task C
+
+                <button class="edit-btn task-buttons" onclick="editTask(this)">
+                    Edit
+                </button>
+
+                <button class="delete-btn task-buttons" onclick="deleteTask(this)">
+                    Delete
+                </button>
+            </li>
+
+        </ol>
+
+    </div>
+    <script>
+
+        let editingTask = null;
+
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+
+            let taskText = input.value;
+
+            if (taskText === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            if (editingTask !== null) {
+
+                editingTask.childNodes[0].textContent = taskText + " ";
+
+                editingTask = null;
+
+            } else {
+
+                // CREATE NEW TASK
+                let li = document.createElement("li");
+
+                li.innerHTML = `
+            ${taskText}
+
+            <button class="edit-btn task-buttons" onclick="editTask(this)">
+                Edit
+            </button>
+
+            <button class="delete-btn task-buttons" onclick="deleteTask(this)">
+                Delete
+            </button>
+            `;
+
+                document.getElementById("taskList").appendChild(li);
+            }
+
+            input.value = "";
+        }
+
+        function deleteTask(button) {
+
+            button.parentElement.remove();
+        }
+
+        function editTask(button) {
+
+            let li = button.parentElement;
+
+            let currentText = li.childNodes[0].textContent.trim();
+
+            document.getElementById("taskInput").value = currentText;
+
+            editingTask = li;
+        }
+
+    </script>
+
+</body>
+
+
+</html>
